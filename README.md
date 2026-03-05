@@ -71,25 +71,30 @@ The dataset contains customer information such as:
 * Billing information
 * Churn status
   Target variable:
-  ``````````````````
+```````````````````````
   Churn
-0 → No churn
-1 → Churn
+   0 → No churn
+   1 → Churn
 ``````````````````````
 ----------------------------------------------------
 
 ## ⚙️ Machine Learning Workflow
+
 # 1️⃣ Data Preprocessing
+
 Steps performed:
 * Handling missing values
 * Encoding categorical variables
 * Feature selection
 * Train-test split
+
 ``````````````````````````````````
 X = df.drop("Churn", axis=1)
 y = df["Churn"]
 `````````````````````````````````
+
 # 2️⃣ Model Training
+
 Algorithms tested:
 1. Logistic Regression
 2. Random Forest
@@ -100,6 +105,7 @@ from sklearn.ensemble import RandomForestClassifier
 model = RandomForestClassifier()
 model.fit(X_train, y_train)
 ````````````````````````````````````````````````````
+
 # 3️⃣ Model Evaluation
 Metrics used:
 * Accuracy
@@ -111,6 +117,7 @@ from sklearn.metrics import accuracy_score
 
 accuracy_score(y_test, y_pred)
 `````````````````````````````````````````
+
 # 4️⃣ Saving the Model
 The trained model is saved using Joblib.  
 `````````````````````````````````````````
@@ -119,6 +126,7 @@ import joblib
 joblib.dump(model, "models/churn_model.pkl")
 ``````````````````````````````````````````
 ------------------------------------------
+
 # 🚀 FastAPI Deployment
 
 The trained model is deployed as an API using FastAPI.
@@ -135,3 +143,58 @@ def predict(data: CustomerData):
     
     return {"prediction": int(prediction[0])}
 ``````````````````````````````````````````````
+--------------------------------------------------
+
+# ▶️ Running the API
+
+Run the FastAPI application using:
+``````````````````````````````````````
+uvicorn app:app --reload
+``````````````````````````````````````
+Then open:
+`````````````````````````````````````
+http://127.0.0.1:8000/docs
+`````````````````````````````````````
+FastAPI automatically provides an interactive API documentation (Swagger UI)
+
+----------------------------------------------------------------------------
+
+# 🧪 Example API Request
+
+Example input:
+`````````````````````````````````````````
+{
+  "tenure": 24,
+  "monthlycharges": 70,
+  "totalcharges": 1500
+}
+```````````````````````````````````````````
+Example response:
+```````````````````````````````````````````
+{
+  "prediction": 1
+}
+```````````````````````````````````````````
+Where:
+* 1 → Customer will churn
+* 0 → Customer will stay
+------------------------------------------
+# 📈 Future Improvements
+
+* Hyperparameter tuning
+* Model monitoring
+* Docker deployment
+* Cloud deployment (AWS / Render / Railway)
+----------------------------------------------
+# 👨‍💻 Author
+
+Machine Learning Enthusiast
+Projects completed:
+* Iris Prediction
+* Titanic Survival Prediction
+* Pima Diabetes Prediction
+* Customer Churn Prediction
+---------------------------------------------
+# ⭐ If you like this project
+
+Please consider starring the repository on GitHub ⭐
